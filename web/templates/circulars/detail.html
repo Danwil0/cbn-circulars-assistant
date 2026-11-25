@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ circular.title }} · CBN Circulars Assistant{% endblock %}
+
+{% block content %}
+<main class="page page-narrow">
+  <p><a href="{% url 'circulars:list' %}">← All circulars</a></p>
+  <p class="eyebrow">{{ circular.date|date:"j F Y" }}</p>
+  <h1>{{ circular.title }}</h1>
+
+  <dl class="facts">
+    {% if circular.ref_no %}<dt>Reference</dt><dd class="ref">{{ circular.ref_no }}</dd>{% endif %}
+    {% if circular.audience %}<dt>Addressed to</dt><dd>{{ circular.audience }}</dd>{% endif %}
+    <dt>Size</dt><dd>{{ circular.filesize|filesizeformat }}</dd>
+    <dt>Search index</dt>
+    <dd>{% if circular.is_indexed %}{{ circular.chunk_count }} passage{{ circular.chunk_count|pluralize }} indexed{% else %}Not indexed yet{% endif %}</dd>
+    {% if circular.keyword_list %}
+      <dt>Keywords</dt>
+      <dd>{% for k in circular.keyword_list %}<a class="tag" href="{% url 'circulars:list' %}?q={{ k|urlencode }}">{{ k }}</a> {% endfor %}</dd>
+    {% endif %}
+  </dl>
+
+  <p class="actions">
+    <a class="btn btn-primary" href="{% url 'chat:new' %}?q={{ "What does the circular “"|add:circular.title|add:"” require?"|urlencode }}">Ask about this circular</a>
+    <a class="btn btn-quiet" href="{{ circular.url }}" target="_blank" rel="noopener">Open the PDF on cbn.gov.ng ↗</a>
+  </p>
+</main>
+{% endblock %}

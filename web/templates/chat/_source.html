@@ -1,0 +1,16 @@
+{% load chat_extras %}
+<li class="source" data-n="{{ s.n }}">
+  <details>
+    <summary>
+      <span class="source-n">{{ s.n }}</span>
+      <span class="source-title">{{ s.title }}</span>
+      <span class="meta">{% if s.date %}{{ s.date }} · {% endif %}{{ s|pages }}</span>
+    </summary>
+    {% if s.reference %}<p class="ref">{{ s.reference }}</p>{% endif %}
+    <blockquote>{{ s.text }}</blockquote>
+    <p class="source-links">
+      {% if s.circular_id %}<a href="{% url 'circulars:detail' s.circular_id %}">About this circular</a>{% endif %}
+      {% if s.url %}<a href="{{ s.url }}#page={{ s.pages.0 }}" target="_blank" rel="noopener">Open the PDF on cbn.gov.ng ↗</a>{% endif %}
+    </p>
+  </details>
+</li>

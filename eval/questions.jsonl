@@ -1,0 +1,14 @@
+// One JSON object per line. Lines starting with // are ignored.
+// Fill expected_sources with the PDF file names (or circular reference numbers) that answer each question,
+// and must_include with the exact figures or terms a correct answer has to contain.
+// Questions with an empty expected_sources are skipped for retrieval scoring until you fill them in.
+{"id": "q01", "question": "What are the weekly cash withdrawal limits for individuals and corporate organisations?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q02", "question": "What new minimum capital requirements did the CBN set for commercial banks with international authorisation?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q03", "question": "By what date must banks meet the new minimum capital requirement?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q04", "question": "What does the CBN require banks to do before opening an account for a customer without a BVN or NIN?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q05", "question": "What charges may banks levy on electronic funds transfers?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q06", "question": "What reporting obligations do banks have for foreign exchange transactions?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q07", "question": "Which circular changed the Monetary Policy Rate, and to what level?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "q08", "question": "What sanctions apply to a bank that breaches the consumer protection framework?", "expected_sources": [], "must_include": [], "answerable": true}
+{"id": "u01", "question": "What is the SEC's minimum capital requirement for crowdfunding portals?", "expected_sources": [], "must_include": [], "answerable": false, "note": "SEC rule, not a CBN circular: the system should decline"}
+{"id": "u02", "question": "Who won the 2023 Nigerian presidential election?", "expected_sources": [], "must_include": [], "answerable": false, "note": "off-topic: the system should decline"}

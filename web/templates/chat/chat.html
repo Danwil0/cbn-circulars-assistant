@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if conversation %}{{ conversation.title }} · {% endif %}Ask · CBN Circulars Assistant{% endblock %}
+{% block body_class %}chat-page{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+  <aside class="sidebar">
+    <a class="btn btn-primary btn-block" href="{% url 'chat:new' %}">New chat</a>
+    <h2 class="sidebar-title">History</h2>
+    <ul class="history" id="history">
+      {% for c in conversations %}
+        <li {% if conversation and c.pk == conversation.pk %}class="active"{% endif %}>
+          <a href="{{ c.get_absolute_url }}">{{ c.title }}</a>
+          <form method="post" action="{% url 'chat:delete' c.pk %}">{% csrf_token %}
+            <button type="submit" class="history-delete" title="Delete this chat" aria-label="Delete chat: {{ c.title }}">×</button>
+          </form>
+        </li>
+      {% empty %}
+        <li class="history-empty">Your chats will appear here.</li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <main class="chat-main">
+    <div class="thread" id="thread">
+      {% for message in thread %}
+        {% include "chat/_message.html" %}
+      {% empty %}
+        <div class="welcome" id="welcome">
+          <h1>What do you need to know?</h1>
+          <p>Ask about any CBN circular or the 2025 tax laws. Follow-up questions work too.</p>
+          <ul class="examples">
+            {% for example in examples %}
+              <li><button type="button" class="example">{{ example }}</button></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+
+    <form class="composer" id="composer" data-ask-url="{% url 'chat:ask' %}"
+          data-conversation-id="{{ conversation.pk|default:'' }}">
+      {% csrf_token %}
+      <textarea id="question" rows="1" maxlength="1000" placeholder="Ask about a circular or the tax laws…" aria-label="Your question" required>{{ prefill }}</textarea>
+      <button class="btn btn-primary" type="submit" id="send">Send</button>
+    </form>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/chat.js' %}"></script>{% endblock %}

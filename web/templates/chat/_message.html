@@ -1,0 +1,35 @@
+{% load chat_extras %}
+{% if message.role == "user" %}
+<div class="msg msg-user"><p>{{ message.content }}</p></div>
+{% else %}
+<div class="msg msg-assistant{% if message.is_error %} msg-error{% endif %}">
+  <div class="answer">
+    {% if message.is_error or message.abstained %}<p>{{ message.content }}</p>{% else %}{{ message.content|render_answer }}{% endif %}
+  </div>
+
+  {% with check=message.citation_check %}{% if check %}
+    {% if check.flagged %}
+      <details class="check check-warn">
+        <summary>{{ check.flagged|length }} of {{ check.total }} statement{{ check.total|pluralize }} could not be confirmed against the cited source</summary>
+        <ul>{% for s in check.flagged %}<li>{{ s.text }}{% if s.missing_numbers %} <span class="meta">(figure not found in source: {{ s.missing_numbers|join:", " }})</span>{% endif %}</li>{% endfor %}</ul>
+      </details>
+    {% else %}
+      <p class="check check-ok">All {{ check.total }} statement{{ check.total|pluralize }} match the cited sources</p>
+    {% endif %}
+  {% endif %}{% endwith %}
+
+  {% if message.cited_sources %}
+    <ol class="sources">
+      {% for s in message.cited_sources %}{% include "chat/_source.html" %}{% endfor %}
+    </ol>
+  {% endif %}
+  {% if message.other_sources and not message.is_error %}
+    <details class="more-sources">
+      <summary>{{ message.other_sources|length }} other passage{{ message.other_sources|length|pluralize }} retrieved{% if not message.abstained %} but not cited{% endif %}</summary>
+      <ol class="sources">
+        {% for s in message.other_sources %}{% include "chat/_source.html" %}{% endfor %}
+      </ol>
+    </details>
+  {% endif %}
+</div>
+{% endif %}

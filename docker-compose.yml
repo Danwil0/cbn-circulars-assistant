@@ -1,0 +1,10 @@
+services:
+  site:
+    build: .
+    ports:
+      - "7860:7860"
+    env_file: .env
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: "127.0.0.1,localhost"
+    restart: unless-stopped

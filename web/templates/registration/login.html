@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · CBN Circulars Assistant{% endblock %}
+
+{% block content %}
+<main class="auth">
+  <h1>Log in</h1>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div class="form-error">{{ field.errors }}</div>{% endif %}
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+  </form>
+  <p class="meta">No account yet? <a href="{% url 'signup' %}">Sign up</a></p>
+</main>
+{% endblock %}

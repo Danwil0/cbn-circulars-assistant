@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up · CBN Circulars Assistant{% endblock %}
+
+{% block content %}
+<main class="auth">
+  <h1>Create an account</h1>
+  <p class="meta">An account keeps your chat history.</p>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div class="form-error">{{ field.errors }}</div>{% elif field.help_text %}<div class="form-help">{{ field.help_text|safe }}</div>{% endif %}
+    {% endfor %}
+    <button class="btn btn-primary btn-block" type="submit">Sign up</button>
+  </form>
+  <p class="meta">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</main>
+{% endblock %}

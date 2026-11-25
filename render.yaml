@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cbn-circulars-assistant
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DAILY_QUESTION_LIMIT
+        value: "20"

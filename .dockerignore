@@ -1,0 +1,13 @@
+.venv
+.env
+.claude
+data/raw
+data/ocr
+data/site.sqlite3
+data/*.log
+eval/results
+tests
+web/staticfiles
+**/__pycache__
+**/*.egg-info
+.pytest_cache

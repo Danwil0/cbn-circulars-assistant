@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Circulars · CBN Circulars Assistant{% endblock %}
+
+{% block content %}
+<main class="page">
+  <h1>Circulars</h1>
+  <p class="lede">The documents the assistant answers from: CBN circulars and the 2025 tax laws.</p>
+
+  <form class="filters" method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search titles, references, keywords" aria-label="Search circulars">
+    <select name="year" aria-label="Year">
+      <option value="">All years</option>
+      {% for y in years %}<option value="{{ y }}" {% if year == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">Filter</button>
+    {% if query or year %}<a class="btn btn-quiet" href="{% url 'circulars:list' %}">Clear</a>{% endif %}
+  </form>
+
+  <p class="meta">{{ total }} circular{{ total|pluralize }}</p>
+
+  {% if page.object_list %}
+    <div class="table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Date</th><th>Title</th><th>Reference</th></tr></thead>
+        <tbody>
+          {% for c in page %}
+            <tr>
+              <td class="nowrap">{{ c.date|date:"j M Y" }}</td>
+              <td><a href="{{ c.get_absolute_url }}">{{ c.title }}</a>{% if not c.is_indexed %} <span class="tag tag-muted" title="Not in the search index yet">not indexed</span>{% endif %}</td>
+              <td class="ref">{{ c.ref_no }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page.paginator.num_pages > 1 %}
+      <nav class="pager" aria-label="Pages">
+        {% if page.has_previous %}<a href="?q={{ query|urlencode }}&year={{ year }}&page={{ page.previous_page_number }}">← Newer</a>{% else %}<span></span>{% endif %}
+        <span class="meta">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?q={{ query|urlencode }}&year={{ year }}&page={{ page.next_page_number }}">Older →</a>{% else %}<span></span>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p class="empty">{% if query or year %}No circulars match that search.{% else %}No circulars loaded yet. Run <code>cbn-rag fetch</code>, then <code>python web/manage.py sync_circulars</code>.{% endif %}</p>
+  {% endif %}
+</main>
+{% endblock %}
