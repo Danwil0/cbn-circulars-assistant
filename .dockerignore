@@ -10,3 +10,4 @@ web/staticfiles
 **/__pycache__
 **/*.egg-info
 .pytest_cache
+docs

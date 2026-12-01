@@ -6,6 +6,16 @@ Question answering over Central Bank of Nigeria circulars and Nigeria's 2025 tax
 
 **Stack:** Python 3.12, Django, ChromaDB, BM25 (`rank-bm25`), Gemini API, LangChain text splitters, PyMuPDF, RapidOCR, Docker, Render
 
+![Home page](docs/images/home-light.png)
+
+## Screenshots
+
+| Answer with citations | Document library |
+|---|---|
+| ![Chat answer citing the Nigeria Tax Act with verified sources](docs/images/chat.png) | ![Searchable list of circulars and tax laws](docs/images/circulars.png) |
+
+Each answer shows numbered citation chips, the result of the citation check, and the source passages with links to the original PDFs. The site supports light and dark themes.
+
 ## Features
 
 - Hybrid retrieval: semantic search (Gemini embeddings in ChromaDB) combined with keyword search (BM25) using Reciprocal Rank Fusion
@@ -17,6 +27,23 @@ Question answering over Central Bank of Nigeria circulars and Nigeria's 2025 tax
 - Evaluation harness comparing dense, sparse and hybrid retrieval
 
 ## How it works
+
+```mermaid
+flowchart LR
+    A[CBN website listing] --> B[PDF download]
+    B --> C[Text extraction / OCR]
+    C --> D[Page-aware chunking]
+    D --> E[(ChromaDB<br/>Gemini embeddings)]
+    D --> F[(BM25 index)]
+    Q[User question] --> G[Query rewrite<br/>for follow-ups]
+    G --> E
+    G --> F
+    E --> H[Reciprocal Rank Fusion]
+    F --> H
+    H --> I[Gemini answer<br/>with citations]
+    I --> J[Citation check]
+    J --> K[Answer + sources]
+```
 
 1. **Ingestion.** Circulars are pulled from the CBN website's public listing. PDFs are parsed page by page with PyMuPDF; pages without a text layer go through RapidOCR. Running headers, footers and page numbers are stripped.
 2. **Chunking.** Text is split into 1,200-character chunks with 200 characters of overlap, keeping track of page numbers. Each chunk is prefixed with its document title and reference number before indexing.
@@ -33,6 +60,7 @@ Keyword search matters for this kind of text: reference numbers such as `BSD/DIR
 src/cbn_rag/      retrieval and generation engine (standalone package with a CLI)
 web/              Django project: pages, accounts, circulars, chat
 data/             document catalogue and search index (PDFs are not committed)
+docs/images/      screenshots
 eval/             evaluation questions
 tests/            engine tests
 ```
