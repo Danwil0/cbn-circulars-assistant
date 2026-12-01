@@ -52,7 +52,7 @@ class ChatTests(TestCase):
         self.assertIn('data-n="1"', data["html"])
         self.assertIn(self.circular.get_absolute_url(), data["html"])
         self.assertIn("1 other passage retrieved but not cited", data["html"])
-        self.assertIn("All 1 statement match", data["html"])
+        self.assertIn("The statement matches the cited source", data["html"])
 
     @patch.object(services, "ask", return_value=RESULT)
     def test_follow_up_sends_history(self, ask):

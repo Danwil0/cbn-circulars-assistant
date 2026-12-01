@@ -14,7 +14,7 @@
         <ul>{% for s in check.flagged %}<li>{{ s.text }}{% if s.missing_numbers %} <span class="meta">(figure not found in source: {{ s.missing_numbers|join:", " }})</span>{% endif %}</li>{% endfor %}</ul>
       </details>
     {% else %}
-      <p class="check check-ok">All {{ check.total }} statement{{ check.total|pluralize }} match the cited sources</p>
+      <p class="check check-ok">{% if check.total == 1 %}The statement matches the cited source{% else %}All {{ check.total }} statements match the cited sources{% endif %}</p>
     {% endif %}
   {% endif %}{% endwith %}
 
