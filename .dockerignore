@@ -1,6 +1,5 @@
 .venv
 .env
-.claude
 data/raw
 data/ocr
 data/site.sqlite3

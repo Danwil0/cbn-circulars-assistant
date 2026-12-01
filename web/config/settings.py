@@ -1,9 +1,4 @@
-"""Django settings for the CBN Circulars site.
-
-Django reads this file once at start-up. Each setting is a plain Python variable in
-capitals. The ones a beginner most often touches are INSTALLED_APPS (which apps are
-switched on), TEMPLATES (where HTML lives) and DATABASES.
-"""
+"""Django settings for the CBN Circulars site."""
 
 import os
 from pathlib import Path
@@ -16,12 +11,10 @@ PROJECT_ROOT = BASE_DIR.parent  # holds data/, src/, .env
 
 load_dotenv(PROJECT_ROOT / ".env")
 
-# The site's public address when it is online. Render and Hugging Face Spaces set these themselves.
-SPACE_HOST = os.environ.get("SPACE_HOST", "")  # Hugging Face, e.g. name-space.hf.space
-PUBLIC_HOST = SPACE_HOST or os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")  # Render, e.g. name.onrender.com
+# Public hostname in production. Render sets RENDER_EXTERNAL_HOSTNAME automatically.
+PUBLIC_HOST = os.environ.get("PUBLIC_HOST") or os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
 
-# On your own machine the defaults are fine. Online, DEBUG is off and
-# DJANGO_SECRET_KEY must be set to a long random value.
+# Local development uses safe defaults; production requires DJANGO_SECRET_KEY.
 DEBUG = os.environ.get("DJANGO_DEBUG", "0" if PUBLIC_HOST else "1") == "1"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-not-for-production" if DEBUG else "")
 if not SECRET_KEY:
@@ -33,11 +26,8 @@ if PUBLIC_HOST:
     CSRF_TRUSTED_ORIGINS = [f"https://{PUBLIC_HOST}"]
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
-if SPACE_HOST:
-    # huggingface.co shows the site inside a frame, so cookies must be allowed there.
-    SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = "None"
 
-# How many questions one user may ask per day. 0 means no limit.
+# Per-user daily question limit (0 = unlimited).
 DAILY_QUESTION_LIMIT = int(os.environ.get("DAILY_QUESTION_LIMIT", "0"))
 
 INSTALLED_APPS = [
@@ -47,16 +37,15 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # Our apps. Each one is a folder next to this one.
-    "pages",  # landing page
-    "accounts",  # sign-up (login and logout come from django.contrib.auth)
-    "circulars",  # the browsable list of circulars
-    "chat",  # conversations with the RAG assistant
+    "pages",
+    "accounts",
+    "circulars",
+    "chat",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # serves the CSS and JavaScript when DEBUG is off
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -64,8 +53,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-if SPACE_HOST:
-    MIDDLEWARE.remove("django.middleware.clickjacking.XFrameOptionsMiddleware")
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
@@ -110,11 +97,11 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-STATIC_ROOT = BASE_DIR / "staticfiles"  # filled by `manage.py collectstatic`
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Where the RAG engine (src/cbn_rag) keeps its files.
+# RAG engine data paths
 RAG_RAW_DIR = PROJECT_ROOT / "data" / "raw"
 RAG_INDEX_DIR = PROJECT_ROOT / "data" / "index"
 RAG_CATALOGUE = PROJECT_ROOT / "data" / "catalogue.json"

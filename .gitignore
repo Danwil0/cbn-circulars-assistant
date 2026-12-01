@@ -9,5 +9,4 @@ data/site.sqlite3
 data/raw/*
 !data/raw/.gitkeep
 eval/results/
-.claude/
 web/staticfiles/

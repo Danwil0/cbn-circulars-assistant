@@ -2,9 +2,10 @@ services:
   site:
     build: .
     ports:
-      - "7860:7860"
+      - "8000:8000"
     env_file: .env
     environment:
       DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: "local-docker-only"
       DJANGO_ALLOWED_HOSTS: "127.0.0.1,localhost"
     restart: unless-stopped

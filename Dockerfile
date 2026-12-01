@@ -22,11 +22,9 @@ RUN mkdir -p data/raw \
     && chown -R user:user /app
 USER user
 
-EXPOSE 7860
+EXPOSE 8000
 
-# Render tells the app which port to use through PORT; elsewhere it is 7860.
-
-# Create the database tables, load the list of documents, then start the site.
+# Render provides PORT; defaults to 8000 elsewhere.
 CMD python web/manage.py migrate --noinput \
     && python web/manage.py sync_circulars \
-    && exec gunicorn --chdir web config.wsgi --bind 0.0.0.0:${PORT:-7860} --workers 1 --threads 4 --timeout 120
+    && exec gunicorn --chdir web config.wsgi --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 4 --timeout 120
